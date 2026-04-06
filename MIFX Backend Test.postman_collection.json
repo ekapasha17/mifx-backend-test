@@ -1,0 +1,233 @@
+{
+  "info": {
+    "_postman_id": "a0c2827c-0788-4913-ac05-76df60bf54c5",
+    "name": "MIFX Backend Test",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "1619681"
+  },
+  "item": [
+    {
+      "name": "List All Books",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "",
+            "value": "",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8000/api/books",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "books"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Sorting Books With Parameters",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/api/books",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "books"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "1",
+              "disabled": true
+            },
+            {
+              "key": "title",
+              "value": "Clean Code",
+              "disabled": true
+            },
+            {
+              "key": "sortColumn",
+              "value": "avg_review",
+              "type": "text",
+              "disabled": true
+            },
+            {
+              "key": "sortDirection",
+              "value": "ASC",
+              "type": "text",
+              "disabled": true
+            },
+            {
+              "key": "authors",
+              "value": "1,2",
+              "disabled": true
+            },
+            {
+              "key": "sortColumn",
+              "value": "title",
+              "type": "text",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add book with specific author",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer ZqOvi0LMrLPgNoQTaptnFXnxQGJagazNzpBNJxOrFEytwm3IlHZlekg9jKaX"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"isbn\":\"9788328302344\",\r\n    \"title\":\"Clean Code\",\r\n    \"description\":\"Lorem ipsum\",\r\n    \"authors\":[1],\r\n    \"published_year\":2020,\r\n    \"price\":2.00\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/books",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "books"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add book review with specific id",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer ZqOvi0LMrLPgNoQTaptnFXnxQGJagazNzpBNJxOrFEytwm3IlHZlekg9jKaX",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"review\":8,\r\n    \"comment\":\"Great book!\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/books/1/reviews",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "books",
+            "1",
+            "reviews"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "remove book with specific id",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer ZqOvi0LMrLPgNoQTaptnFXnxQGJagazNzpBNJxOrFEytwm3IlHZlekg9jKaX",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8000/api/books/1/reviews/181",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "books",
+            "1",
+            "reviews",
+            "181"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
